@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Luke and Taylor</title>
+  <meta name="description" content="Private RSVP list for Luke and Taylor.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3eee6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Luke <em>&</em> Taylor</a>
+    <input class="nav-check" type="checkbox" id="nav-toggle">
+    <label class="nav-toggle" for="nav-toggle">
+      <span class="nav-toggle-open">Menu</span>
+      <span class="nav-toggle-close">Close</span>
+    </label>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="story.html">Our Story</a>
+      <a href="day.html">The Day</a>
+      <a href="travel.html">Travel</a>
+      <a href="registry.html">Registry</a>
+      <a href="faq.html">FAQ</a>
+      <a class="nav-admin" href="admin.html" aria-current="page">Admin</a>
+      <a class="nav-rsvp" href="rsvp.html">RSVP</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <header class="page-intro">
+      <p class="eyebrow">Admin</p>
+      <h1>Responses</h1>
+      <p class="deck">This page is just for us. Guests can send a reply. Only a signed-in admin can read them.</p>
+    </header>
+    <div class="page">
+      <section id="login-panel">
+        <form class="form-card stack-form" id="admin-login">
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="username" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="current-password" required>
+          </label>
+          <button type="submit">View RSVPs</button>
+          <p class="form-status" id="login-status" role="status"></p>
+        </form>
+      </section>
+
+      <section id="list-panel" hidden>
+        <div class="admin-bar">
+          <p class="deck" id="signed-in-as"></p>
+          <div class="admin-actions">
+            <button type="button" class="button-quiet" id="refresh">Refresh</button>
+            <button type="button" class="button-quiet" id="sign-out">Sign out</button>
+          </div>
+        </div>
+        <ul class="stats">
+          <li><strong id="count-all">0</strong><span>Replies</span></li>
+          <li><strong id="count-yes">0</strong><span>Coming</span></li>
+          <li><strong id="count-no">0</strong><span>Unable to come</span></li>
+        </ul>
+        <p class="list-note">Newest first. A second reply does not erase the earlier one.</p>
+        <p id="empty-state" hidden>No replies yet.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Received</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Attending</th>
+                <th>Party</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="rsvp-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Luke and Taylor</p>
+    <p>September 24, 2027</p>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

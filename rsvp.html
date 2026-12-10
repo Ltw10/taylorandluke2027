@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSVP · Luke and Taylor</title>
+  <meta name="description" content="Reply for Luke and Taylor's wedding on September 24, 2027.">
+  <meta name="theme-color" content="#f3eee6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Luke <em>&</em> Taylor</a>
+    <input class="nav-check" type="checkbox" id="nav-toggle">
+    <label class="nav-toggle" for="nav-toggle">
+      <span class="nav-toggle-open">Menu</span>
+      <span class="nav-toggle-close">Close</span>
+    </label>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="story.html">Our Story</a>
+      <a href="day.html">The Day</a>
+      <a href="travel.html">Travel</a>
+      <a href="registry.html">Registry</a>
+      <a href="faq.html">FAQ</a>
+      <a class="nav-admin" href="admin.html">Admin</a>
+      <a class="nav-rsvp" href="rsvp.html" aria-current="page">RSVP</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <header class="page-intro">
+      <p class="eyebrow">RSVP</p>
+      <h1>Will you be there?</h1>
+      <p class="deck">One reply for your household. If something changes, send it again and we'll read the newest one.</p>
+    </header>
+    <div class="page">
+      <noscript><p>Turn on JavaScript to send your reply.</p></noscript>
+      <p class="thank-you" id="thank-you" hidden>Thank you. We have your reply.</p>
+      <form class="form-card stack-form" id="rsvp-form" novalidate>
+        <div class="hp" aria-hidden="true">
+          <label>Fax
+            <input type="text" name="fax_number" tabindex="-1" autocomplete="off">
+          </label>
+        </div>
+        <label>
+          <span>Your name</span>
+          <input type="text" name="full_name" autocomplete="name" required>
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <fieldset>
+          <legend>Will you be there?</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="attending" value="yes" required>
+              Yes, I'll be there
+            </label>
+            <label class="choice">
+              <input type="radio" name="attending" value="no">
+              No, I'll miss it
+            </label>
+          </div>
+        </fieldset>
+        <div data-party>
+          <label>
+            <span>Who is coming with you?</span>
+            <textarea name="party_names" rows="3" placeholder="Names, if it isn't just you"></textarea>
+          </label>
+        </div>
+        <label>
+          <span>Anything we should know?</span>
+          <textarea name="notes" rows="3" placeholder="Dietary needs, or a note"></textarea>
+        </label>
+        <button type="submit">Send reply</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Luke and Taylor</p>
+    <p>September 24, 2027</p>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/rsvp.js"></script>
+</body>
+</html>
