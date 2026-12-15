@@ -17,6 +17,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script>
+    if (new URLSearchParams(location.search).get("home") === "1") {
+      document.documentElement.classList.add("skip-intro");
+    }
+  </script>
   <link rel="preload" as="image" href="photos/stone-wall.jpg">
 </head>
 <body>
@@ -33,8 +38,30 @@
           </div>
           <div class="envelope-pocket"></div>
         </div>
-        <div class="envelope-flap">
-          <div class="envelope-seal"><span>L · T</span></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal">
+          <svg class="seal-mark" viewBox="0 0 100 100" aria-hidden="true">
+            <g class="seal-beads">
+              <circle cx="50.00" cy="6.60" r="3.2"/><circle cx="58.47" cy="7.43" r="3.2"/><circle cx="66.61" cy="9.90" r="3.2"/><circle cx="74.11" cy="13.91" r="3.2"/>
+              <circle cx="80.69" cy="19.31" r="3.2"/><circle cx="86.09" cy="25.89" r="3.2"/><circle cx="90.10" cy="33.39" r="3.2"/><circle cx="92.57" cy="41.53" r="3.2"/>
+              <circle cx="93.40" cy="50.00" r="3.2"/><circle cx="92.57" cy="58.47" r="3.2"/><circle cx="90.10" cy="66.61" r="3.2"/><circle cx="86.09" cy="74.11" r="3.2"/>
+              <circle cx="80.69" cy="80.69" r="3.2"/><circle cx="74.11" cy="86.09" r="3.2"/><circle cx="66.61" cy="90.10" r="3.2"/><circle cx="58.47" cy="92.57" r="3.2"/>
+              <circle cx="50.00" cy="93.40" r="3.2"/><circle cx="41.53" cy="92.57" r="3.2"/><circle cx="33.39" cy="90.10" r="3.2"/><circle cx="25.89" cy="86.09" r="3.2"/>
+              <circle cx="19.31" cy="80.69" r="3.2"/><circle cx="13.91" cy="74.11" r="3.2"/><circle cx="9.90" cy="66.61" r="3.2"/><circle cx="7.43" cy="58.47" r="3.2"/>
+              <circle cx="6.60" cy="50.00" r="3.2"/><circle cx="7.43" cy="41.53" r="3.2"/><circle cx="9.90" cy="33.39" r="3.2"/><circle cx="13.91" cy="25.89" r="3.2"/>
+              <circle cx="19.31" cy="19.31" r="3.2"/><circle cx="25.89" cy="13.91" r="3.2"/><circle cx="33.39" cy="9.90" r="3.2"/><circle cx="41.53" cy="7.43" r="3.2"/>
+            </g>
+            <circle class="seal-face" cx="50" cy="50" r="40.6"/>
+            <g class="seal-dots">
+              <circle cx="50.00" cy="17.80" r="1.05"/><circle cx="58.33" cy="18.90" r="1.05"/><circle cx="66.10" cy="22.11" r="1.05"/><circle cx="72.77" cy="27.23" r="1.05"/>
+              <circle cx="77.89" cy="33.90" r="1.05"/><circle cx="81.10" cy="41.67" r="1.05"/><circle cx="82.20" cy="50.00" r="1.05"/><circle cx="81.10" cy="58.33" r="1.05"/>
+              <circle cx="77.89" cy="66.10" r="1.05"/><circle cx="72.77" cy="72.77" r="1.05"/><circle cx="66.10" cy="77.89" r="1.05"/><circle cx="58.33" cy="81.10" r="1.05"/>
+              <circle cx="50.00" cy="82.20" r="1.05"/><circle cx="41.67" cy="81.10" r="1.05"/><circle cx="33.90" cy="77.89" r="1.05"/><circle cx="27.23" cy="72.77" r="1.05"/>
+              <circle cx="22.11" cy="66.10" r="1.05"/><circle cx="18.90" cy="58.33" r="1.05"/><circle cx="17.80" cy="50.00" r="1.05"/><circle cx="18.90" cy="41.67" r="1.05"/>
+              <circle cx="22.11" cy="33.90" r="1.05"/><circle cx="27.23" cy="27.23" r="1.05"/><circle cx="33.90" cy="22.11" r="1.05"/><circle cx="41.67" cy="18.90" r="1.05"/>
+            </g>
+          </svg>
+          <span>L + T</span>
         </div>
       </div>
     </div>
@@ -66,14 +93,14 @@
   </div>
   <a class="skip" href="#content">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="index.html">Luke <em>&</em> Taylor</a>
+    <a class="brand" href="index.html?home=1">Luke <em>&</em> Taylor</a>
     <input class="nav-check" type="checkbox" id="nav-toggle">
     <label class="nav-toggle" for="nav-toggle">
       <span class="nav-toggle-open">Menu</span>
       <span class="nav-toggle-close">Close</span>
     </label>
     <nav class="site-nav" aria-label="Primary">
-      <a href="index.html" aria-current="page">Home</a>
+      <a href="index.html?home=1" aria-current="page">Home</a>
       <a href="story.html">Our Story</a>
       <a href="day.html">The Day</a>
       <a href="travel.html">Travel</a>
@@ -87,10 +114,10 @@
   <main id="content">
   <section class="hero" aria-roledescription="carousel" aria-label="Engagement photographs">
     <div class="hero-copy">
-      <p class="eyebrow">Friday</p>
+      <p class="eyebrow">The Wedding of</p>
       <h1>Luke <em>and</em> Taylor</h1>
       <hr class="rule">
-      <p class="date">September 24, 2027</p>
+      <p class="date"><span class="date-day">Friday</span>September 24, 2027</p>
       <p class="countdown" data-countdown="2027-09-24">Save the date</p>
     </div>
     <div class="hero-frame">

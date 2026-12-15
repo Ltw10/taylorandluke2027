@@ -184,6 +184,7 @@
   }
 
   function play(name) {
+    document.documentElement.classList.remove("skip-intro");
     if (name !== "envelope" && name !== "doors") name = "envelope";
     clearTimers();
     playing = true;
@@ -256,5 +257,24 @@
     });
   });
 
-  play(currentChoice());
+  function skipIntro() {
+    playing = false;
+    clearTimers();
+    document.body.classList.remove("is-opening", "is-opening-envelope", "is-opening-doors", "is-revealing");
+    opening.hidden = true;
+    setInert(false);
+    switcher.hidden = false;
+    var name = currentChoice();
+    switcher.querySelectorAll("[data-intro]").forEach(function (button) {
+      var on = button.getAttribute("data-intro") === name;
+      button.classList.toggle("is-selected", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var url = new URL(window.location.href);
+    url.searchParams.delete("home");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }
+
+  if (new URLSearchParams(window.location.search).get("home") === "1") skipIntro();
+  else play(currentChoice());
 })();
