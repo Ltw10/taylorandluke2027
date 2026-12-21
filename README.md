@@ -12,15 +12,18 @@ Open http://127.0.0.1:4173/
 
 ## RSVPs
 
-Replies are stored in Supabase, not in the website. Guests can insert a row. They cannot read the list. The Admin item in the menu asks for the email and password of a user you create in Supabase. The password stays in Supabase. It is not written into this repository, because anything in the repository is public once the site is published.
+Guests enter their name, check who is coming from their invitation, then add dietary restrictions. Parties and replies live in the `wedding` schema of the connected Supabase project. The golf league schemas are separate. Guests can look up their own party and send a reply. They cannot read the full guest list.
 
-1. Create a project at [supabase.com](https://supabase.com) (or use one you already have).
-2. Open `supabase/rsvp.sql`, replace `you@example.com` with your email, and run the file in the Supabase SQL editor. Add a second `insert` if Taylor should have a separate login.
-3. In Supabase, go to Authentication → Users → Add user. Use that same email and choose a password. Turn off public sign-ups so strangers cannot create an account.
-4. In Project Settings → API, copy the project URL and the `anon` public key into `js/config.js`. Do not put the `service_role` key in the site.
-5. Open Admin on the site and sign in. The table is newest first. A second reply from the same person adds another row rather than replacing the first.
+1. In the Supabase table editor, switch to the `wedding` schema.
+2. Insert one row in `wedding.parties` for each invitation. The label is optional.
+3. Insert every invited person in `wedding.guests`, using that party's `id` as `party_id`. `sort_order` controls the checkbox order.
+4. If a plus-one is not named yet, use `Guest` or `Guest of Jane Doe`. The RSVP form will ask for that person's name.
+5. Read replies in `wedding.rsvps`. A second reply from the same party adds another row rather than replacing the first.
+6. After signing in on `admin.html`, use the Parties tab to see each invitation and the people grouped on it. That view is read-only.
 
-You can also read every row in the Supabase table editor without signing in on the site.
+`js/config.js` already has the project URL and the publishable key. Do not put a secret or `service_role` key in the site.
+
+The older `supabase/rsvp.sql` file is unused. The live schema is `wedding`.
 
 ## GitHub Pages
 

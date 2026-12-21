@@ -662,6 +662,11 @@ img {
   gap: 1.35rem;
 }
 
+.stack-form[hidden],
+.thank-you[hidden] {
+  display: none;
+}
+
 .stack-form label span,
 .stack-form legend {
   display: block;
@@ -704,6 +709,13 @@ textarea[aria-invalid="true"] {
   border-color: #f3d0c8;
 }
 
+#rsvp-form input:focus,
+#rsvp-form input:focus-visible,
+#rsvp-form textarea:focus,
+#rsvp-form textarea:focus-visible {
+  outline: none;
+}
+
 .choice-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -730,6 +742,101 @@ textarea[aria-invalid="true"] {
 .choice:has(input:checked) {
   border-color: var(--white);
   background: rgba(255, 255, 255, 0.12);
+}
+
+.rsvp-step {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.rsvp-step > button {
+  align-self: flex-start;
+}
+
+.rsvp-step[hidden] {
+  display: none;
+}
+
+.rsvp-step .hint {
+  margin: 0;
+}
+
+.name-lookup {
+  position: relative;
+}
+
+.name-suggestions {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  margin: 0;
+  padding: 0.35rem 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  background: #7f8d80;
+}
+
+.name-suggestions[hidden] {
+  display: none;
+}
+
+.name-suggestions button {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+
+.name-suggestions button:hover,
+.name-suggestions button.is-active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.party-list,
+.diet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.party-guest {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.stack-form .choice span,
+.stack-form .diet-list label span {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.guest-name[hidden] {
+  display: none;
+}
+
+.step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.step-actions button {
+  flex: 1 1 8rem;
 }
 
 .hint {
@@ -848,6 +955,91 @@ button:disabled {
   margin: 0 0 1rem;
   color: var(--stone);
   font-size: 0.92rem;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0 0 1.4rem;
+}
+
+.admin-tab {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.admin-tab:hover,
+.admin-tab[aria-selected="true"] {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.admin-tab[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.admin-panel[hidden] {
+  display: none;
+}
+
+.party-filter {
+  display: block;
+  max-width: 24rem;
+  margin: 0 0 1rem;
+}
+
+.party-filter span {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.party-filter input {
+  width: 100%;
+}
+
+.party-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+  gap: 1rem;
+}
+
+.party-card {
+  padding: 1.1rem 1.15rem 1.2rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.party-card h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.party-card .party-meta {
+  margin: 0.25rem 0 0.8rem;
+  color: var(--stone);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.party-card ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.party-card li {
+  padding: 0.28rem 0;
+  border-top: 1px solid var(--line);
 }
 
 .table-wrap {
@@ -1083,7 +1275,8 @@ main,
   }
 
   .admin-bar,
-  .stats {
+  .stats,
+  .admin-tabs {
     align-items: flex-start;
     flex-direction: column;
     gap: 0.8rem;

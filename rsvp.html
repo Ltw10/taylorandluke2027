@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=rsvp-admin-3">
+  <link rel="stylesheet" href="css/styles.css?v=rsvp-complete-1">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -37,7 +37,7 @@
     <header class="page-intro">
       <p class="eyebrow">RSVP</p>
       <h1>Will you be there?</h1>
-      <p class="deck">One reply for your household. If something changes, send it again and we'll read the newest one.</p>
+      <p class="deck">Enter your name, check who is coming from your invitation, then tell us about any dietary restrictions.</p>
     </header>
     <div class="page">
       <noscript><p>Turn on JavaScript to send your reply.</p></noscript>
@@ -48,38 +48,43 @@
             <input type="text" name="fax_number" tabindex="-1" autocomplete="off">
           </label>
         </div>
-        <label>
-          <span>Your name</span>
-          <input type="text" name="full_name" autocomplete="name" required>
-        </label>
-        <label>
-          <span>Email</span>
-          <input type="email" name="email" autocomplete="email" required>
-        </label>
-        <fieldset>
-          <legend>Will you be there?</legend>
-          <div class="choice-row">
-            <label class="choice">
-              <input type="radio" name="attending" value="yes" required>
-              Yes, I'll be there
+
+        <section class="rsvp-step" data-step="lookup">
+          <div class="name-lookup">
+            <label>
+              <span>Your name</span>
+              <input type="text" name="full_name" autocomplete="off" autocapitalize="words" spellcheck="false" required role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="name-suggestions" aria-haspopup="listbox">
             </label>
-            <label class="choice">
-              <input type="radio" name="attending" value="no">
-              No, I'll miss it
-            </label>
+            <ul class="name-suggestions" id="name-suggestions" role="listbox" hidden></ul>
           </div>
-        </fieldset>
-        <div data-party>
-          <label>
-            <span>Who is coming with you?</span>
-            <textarea name="party_names" rows="3" placeholder="Names, if it isn't just you"></textarea>
-          </label>
-        </div>
-        <label>
-          <span>Anything we should know?</span>
-          <textarea name="notes" rows="3" placeholder="Dietary needs, or a note"></textarea>
-        </label>
-        <button type="submit">Send reply</button>
+          <p class="hint">Use the name from your invitation. We will pull up everyone in your party.</p>
+          <button type="submit">Continue</button>
+        </section>
+
+        <section class="rsvp-step" data-step="party" hidden>
+          <fieldset>
+            <legend>Who will be there?</legend>
+            <p class="hint">Check each person who is coming. Leave a box empty if they cannot make it.</p>
+            <div class="party-list" data-party-list></div>
+          </fieldset>
+          <div class="step-actions">
+            <button type="button" class="button-quiet" data-back="lookup">Back</button>
+            <button type="submit" data-party-continue>Continue</button>
+          </div>
+        </section>
+
+        <section class="rsvp-step" data-step="diet" hidden>
+          <fieldset>
+            <legend>Any dietary restrictions?</legend>
+            <p class="hint">Add a note for anyone who needs one. Leave a line blank if there is nothing we should know.</p>
+            <div class="diet-list" data-diet-list></div>
+          </fieldset>
+          <div class="step-actions">
+            <button type="button" class="button-quiet" data-back="party">Back</button>
+            <button type="submit">Send reply</button>
+          </div>
+        </section>
+
         <p class="form-status" id="form-status" role="status"></p>
       </form>
     </div>
@@ -90,7 +95,7 @@
     <p>September 24, 2027</p>
   </footer>
   <a class="rsvp-admin-link" href="admin.html">Admin</a>
-  <script src="js/config.js"></script>
-  <script src="js/rsvp.js"></script>
+  <script src="js/config.js?v=rsvp-db-1"></script>
+  <script src="js/rsvp.js?v=rsvp-import-1"></script>
 </body>
 </html>

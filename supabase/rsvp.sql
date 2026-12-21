@@ -24,14 +24,21 @@ create table if not exists public.rsvps (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
   full_name text not null check (char_length(btrim(full_name)) between 1 and 200),
-  email text not null check (
-    email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'
-    and char_length(email) <= 320
+  email text check (
+    email is null
+    or (
+      email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+      and char_length(email) <= 320
+    )
   ),
   attending boolean not null,
   party_names text check (party_names is null or char_length(party_names) <= 2000),
   notes text check (notes is null or char_length(notes) <= 2000)
 );
+
+-- Existing projects created the email column as required. The party RSVP
+-- no longer asks for an email, so allow a blank value.
+alter table public.rsvps alter column email drop not null;
 
 create index if not exists rsvps_created_at_idx
   on public.rsvps (created_at desc);

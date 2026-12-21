@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=admin-parties-1">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -37,8 +37,8 @@
   <main id="content">
     <header class="page-intro">
       <p class="eyebrow">Admin</p>
-      <h1>Responses</h1>
-      <p class="deck">This page is just for us. Guests can send a reply. Only a signed-in admin can read them.</p>
+      <h1 id="admin-heading">Responses</h1>
+      <p class="deck" id="admin-deck">This page is just for us. Guests can send a reply. Only a signed-in admin can read them.</p>
     </header>
     <div class="page">
       <section id="login-panel">
@@ -51,7 +51,7 @@
             <span>Password</span>
             <input type="password" name="password" autocomplete="current-password" required>
           </label>
-          <button type="submit">View RSVPs</button>
+          <button type="submit">Sign in</button>
           <p class="form-status" id="login-status" role="status"></p>
         </form>
       </section>
@@ -64,28 +64,49 @@
             <button type="button" class="button-quiet" id="sign-out">Sign out</button>
           </div>
         </div>
-        <ul class="stats">
-          <li><strong id="count-all">0</strong><span>Replies</span></li>
-          <li><strong id="count-yes">0</strong><span>Coming</span></li>
-          <li><strong id="count-no">0</strong><span>Unable to come</span></li>
-        </ul>
-        <p class="list-note">Newest first. A second reply does not erase the earlier one.</p>
-        <p id="empty-state" hidden>No replies yet.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Received</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Attending</th>
-                <th>Party</th>
-                <th>Notes</th>
-              </tr>
-            </thead>
-            <tbody id="rsvp-rows"></tbody>
-          </table>
+        <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+          <button type="button" class="admin-tab" id="tab-responses" role="tab" aria-selected="true" aria-controls="responses-panel">Responses</button>
+          <button type="button" class="admin-tab" id="tab-parties" role="tab" aria-selected="false" aria-controls="parties-panel">Parties</button>
         </div>
+
+        <section id="responses-panel" class="admin-panel" role="tabpanel" aria-labelledby="tab-responses">
+          <ul class="stats">
+            <li><strong id="count-all">0</strong><span>Replies</span></li>
+            <li><strong id="count-yes">0</strong><span>Coming</span></li>
+            <li><strong id="count-no">0</strong><span>Unable to come</span></li>
+          </ul>
+          <p class="list-note">Newest first. A second reply does not erase the earlier one.</p>
+          <p id="empty-state" hidden>No replies yet.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Received</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Attending</th>
+                  <th>Party</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="rsvp-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="parties-panel" class="admin-panel" role="tabpanel" aria-labelledby="tab-parties" hidden>
+          <ul class="stats">
+            <li><strong id="count-parties">0</strong><span>Parties</span></li>
+            <li><strong id="count-guests">0</strong><span>Guests</span></li>
+          </ul>
+          <label class="party-filter">
+            <span>Find a party or guest</span>
+            <input type="text" id="party-search" autocomplete="off" spellcheck="false">
+          </label>
+          <p class="list-note">Each card is one invitation. The names on it RSVP together.</p>
+          <p id="parties-empty" hidden>No parties match that search.</p>
+          <div class="party-grid" id="party-grid"></div>
+        </section>
       </section>
     </div>
   </main>
@@ -94,7 +115,7 @@
     <p>Luke and Taylor</p>
     <p>September 24, 2027</p>
   </footer>
-  <script src="js/config.js"></script>
-  <script src="js/admin.js"></script>
+  <script src="js/config.js?v=rsvp-db-1"></script>
+  <script src="js/admin.js?v=admin-parties-1"></script>
 </body>
 </html>

@@ -15,6 +15,20 @@
   const countAll = document.querySelector("#count-all");
   const countYes = document.querySelector("#count-yes");
   const countNo = document.querySelector("#count-no");
+  const heading = document.querySelector("#admin-heading");
+  const deck = document.querySelector("#admin-deck");
+  const responsesPanel = document.querySelector("#responses-panel");
+  const partiesPanel = document.querySelector("#parties-panel");
+  const tabResponses = document.querySelector("#tab-responses");
+  const tabParties = document.querySelector("#tab-parties");
+  const partyGrid = document.querySelector("#party-grid");
+  const partiesEmpty = document.querySelector("#parties-empty");
+  const partySearch = document.querySelector("#party-search");
+  const countParties = document.querySelector("#count-parties");
+  const countGuests = document.querySelector("#count-guests");
+
+  let currentTab = "responses";
+  let parties = [];
 
   function say(message, kind) {
     loginStatus.textContent = message;
@@ -85,6 +99,8 @@
   function showLogin() {
     listPanel.hidden = true;
     loginPanel.hidden = false;
+    heading.textContent = "Responses";
+    deck.textContent = "This page is just for us. Guests can send a reply. Only a signed-in admin can read them.";
   }
 
   function cell(label, text, className) {
@@ -125,11 +141,72 @@
     });
   }
 
+  function partyMatches(party, query) {
+    if (!query) return true;
+    const haystack = [party.label].concat((party.guests || []).map(function (guest) {
+      return guest.full_name;
+    })).join(" ").toLowerCase();
+    return haystack.indexOf(query) !== -1;
+  }
+
+  function renderParties() {
+    const query = String(partySearch.value || "").trim().toLowerCase();
+    const visible = parties.filter(function (party) {
+      return partyMatches(party, query);
+    });
+    const guestCount = parties.reduce(function (total, party) {
+      return total + ((party.guests && party.guests.length) || 0);
+    }, 0);
+
+    countParties.textContent = String(parties.length);
+    countGuests.textContent = String(guestCount);
+    partyGrid.replaceChildren();
+    partiesEmpty.hidden = visible.length > 0;
+    partiesEmpty.textContent = parties.length ? "No parties match that search." : "No parties yet.";
+
+    visible.forEach(function (party) {
+      const guests = Array.isArray(party.guests) ? party.guests : [];
+      const card = document.createElement("article");
+      card.className = "party-card";
+
+      const title = document.createElement("h2");
+      title.textContent = party.label || "Party " + party.id;
+
+      const meta = document.createElement("p");
+      meta.className = "party-meta";
+      meta.textContent = guests.length + (guests.length === 1 ? " person" : " people") + " · Party " + party.id;
+
+      const list = document.createElement("ol");
+      guests.forEach(function (guest) {
+        const item = document.createElement("li");
+        item.textContent = guest.full_name;
+        list.append(item);
+      });
+
+      card.append(title, meta, list);
+      partyGrid.append(card);
+    });
+  }
+
+  function setTab(tab) {
+    currentTab = tab === "parties" ? "parties" : "responses";
+    const showingParties = currentTab === "parties";
+    tabResponses.setAttribute("aria-selected", showingParties ? "false" : "true");
+    tabParties.setAttribute("aria-selected", showingParties ? "true" : "false");
+    responsesPanel.hidden = showingParties;
+    partiesPanel.hidden = !showingParties;
+    heading.textContent = showingParties ? "Parties" : "Responses";
+    deck.textContent = showingParties
+      ? "These are the invitations currently set up. Each group RSVPs together."
+      : "This page is just for us. Guests can send a reply. Only a signed-in admin can read them.";
+  }
+
   async function loadRows(token) {
-    const response = await fetch(
-      base + "/rest/v1/rsvps?select=id,created_at,full_name,email,attending,party_names,notes&order=created_at.desc",
-      { headers: authHeaders(token) }
-    );
+    const response = await fetch(base + "/rest/v1/rpc/list_wedding_rsvps", {
+      method: "POST",
+      headers: authHeaders(token),
+      body: "{}",
+    });
     if (response.status === 401) {
       clearSession();
       throw new Error("Session expired. Sign in again.");
@@ -138,8 +215,23 @@
     return response.json();
   }
 
+  async function loadParties(token) {
+    const response = await fetch(base + "/rest/v1/rpc/list_wedding_parties", {
+      method: "POST",
+      headers: authHeaders(token),
+      body: "{}",
+    });
+    if (response.status === 401) {
+      clearSession();
+      throw new Error("Session expired. Sign in again.");
+    }
+    if (!response.ok) throw new Error("We couldn't load the parties.");
+    const data = await response.json();
+    return Array.isArray(data) ? data : [];
+  }
+
   async function checkAdmin(token) {
-    const response = await fetch(base + "/rest/v1/rpc/is_admin", {
+    const response = await fetch(base + "/rest/v1/rpc/wedding_is_admin", {
       method: "POST",
       headers: authHeaders(token),
       body: "{}",
@@ -167,8 +259,12 @@
     signedInAs.textContent = session && session.email ? session.email : "Signed in";
     loginPanel.hidden = true;
     listPanel.hidden = false;
+    setTab(currentTab);
+
     const rows = await loadRows(token);
     render(rows);
+    parties = await loadParties(token);
+    renderParties();
   }
 
   loginForm.addEventListener("submit", async function (event) {
@@ -227,20 +323,35 @@
     }
     loginForm.reset();
     say("");
+    currentTab = "responses";
+    parties = [];
+    partySearch.value = "";
     showLogin();
   });
 
   document.querySelector("#refresh").addEventListener("click", function () {
     showList().catch(function (error) {
       showLogin();
-      say(error.message || "We couldn't load the replies.", "error");
+      say(error.message || "We couldn't load the admin page.", "error");
     });
+  });
+
+  tabResponses.addEventListener("click", function () {
+    setTab("responses");
+  });
+
+  tabParties.addEventListener("click", function () {
+    setTab("parties");
+  });
+
+  partySearch.addEventListener("input", function () {
+    renderParties();
   });
 
   if (ready && loadSession()) {
     showList().catch(function (error) {
       showLogin();
-      say(error.message || "We couldn't load the replies.", "error");
+      say(error.message || "We couldn't load the admin page.", "error");
     });
   }
 })();

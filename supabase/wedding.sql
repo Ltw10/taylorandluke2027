@@ -1,0 +1,27 @@
+-- Wedding RSVP data for Luke and Taylor.
+-- This lives in the wedding schema of the existing Supabase project,
+-- separate from the golf league schemas.
+--
+-- Add invitations in the table editor:
+-- 1. Open wedding.parties and insert one row per invitation.
+--    The label is optional, for your own notes.
+-- 2. Open wedding.guests and add every person on that invitation.
+--    Use the party's id in party_id.
+--    sort_order controls the checkbox order, starting at 1.
+-- 3. If a plus-one is not named yet, use Guest or Guest of Jane Doe.
+--
+-- Anyone in a party can look up that invitation by typing their name.
+-- As they type, the RSVP page suggests matching names from wedding.guests.
+-- Guests cannot download the full list. Replies land in wedding.rsvps.
+-- Signed-in admins can view the grouped invitations on the admin Parties tab.
+-- That list comes from public.list_wedding_parties(), which checks wedding.admins.
+--
+-- You can also add a party with SQL:
+--
+-- with party as (
+--   insert into wedding.parties (label) values ('Lee invitation') returning id
+-- )
+-- insert into wedding.guests (party_id, full_name, sort_order)
+-- select party.id, guest.full_name, guest.sort_order
+-- from party,
+--   (values ('Jordan Lee', 1), ('Sam Lee', 2)) as guest(full_name, sort_order);
