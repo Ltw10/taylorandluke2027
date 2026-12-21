@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Our Story · Luke and Taylor</title>
-  <meta name="description" content="Engagement photographs of Luke and Taylor.">
+  <meta name="description" content="The story of Luke and Taylor, from the day they met to their engagement.">
   <meta name="theme-color" content="#96a397">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=our-story-3">
 </head>
-<body>
+<body class="story-page">
   <a class="skip" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="index.html?home=1">Luke <em>&</em> Taylor</a>
@@ -35,42 +35,331 @@
   </header>
 
   <main id="content">
-    <header class="page-intro">
-      <p class="eyebrow">Our story</p>
-      <h1>A few frames, for now</h1>
-      <p class="deck">The long version is still ours to write down. Until then, these are from our engagement photographs.</p>
+    <img class="story-leaf story-leaf-left" src="stencil-left.svg" alt="">
+    <img class="story-leaf story-leaf-right" src="stencil-right.svg" alt="">
+    <header class="story-hero">
+      <h1>Our Story</h1>
+      <p class="story-heart" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 24 24" width="18" height="18">
+          <path d="M12 20.4s-7.2-4.35-9.3-8.1C.9 9.3 2.1 5.7 5.4 5.1c1.95-.36 3.75.54 4.8 2.04C11.25 5.64 13.05 4.74 15 5.1c3.3.6 4.5 4.2 2.7 7.2-2.1 3.75-9.3 8.1-9.3 8.1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+        <span></span>
+      </p>
     </header>
-    <div class="gallery">
-      <figure class="wide">
-        <img src="photos/golden-leaves.jpg" alt="Luke and Taylor standing together under a canopy of yellow leaves" style="object-position: center 70%">
-      </figure>
-      <figure>
-        <img src="photos/embrace.jpg" alt="Taylor with her arms around Luke's neck, both looking toward the camera">
-      </figure>
-      <figure>
-        <img src="photos/doorway.jpg" alt="Luke and Taylor holding each other in front of a tall arched doorway">
-      </figure>
-      <figure>
-        <img src="photos/stairs.jpg" alt="Luke leading Taylor by the hand down a wide set of stone stairs">
-      </figure>
-      <figure>
-        <img src="photos/balustrade.jpg" alt="Taylor and Luke leaning against a stone balustrade, looking at each other">
-      </figure>
-      <figure class="wide">
-        <img src="photos/the-field.jpg" alt="Luke and Taylor running barefoot across a green field" style="object-position: center 45%">
-      </figure>
-      <figure>
-        <img src="photos/autumn-hug.jpg" alt="Luke hugging Taylor from behind on a path under orange leaves">
-      </figure>
-      <figure>
-        <img src="photos/with-the-dog.jpg" alt="Luke and Taylor sitting in the grass with a golden retriever">
-      </figure>
-      <figure>
-        <img src="photos/the-bench.jpg" alt="Taylor stepping along a wooden bench while Luke holds her hand">
-      </figure>
-      <figure>
-        <img src="photos/hands.jpg" alt="Close black and white photograph of Luke and Taylor holding hands">
-      </figure>
+
+    <div class="story-board" data-story-board>
+      <svg class="story-path" data-story-path aria-hidden="true"></svg>
+      <ol class="story-grid">
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/first_meet.jpeg" alt="Luke and Taylor smiling together in a swimming pool at night" width="1400" height="1400">
+            </div>
+            <figcaption>
+              <time datetime="2021-05-23">May 23rd, 2021</time>
+              <p>We met for the first time at a friend's pool party</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/4th_of_july.jpeg" alt="Luke and Taylor posing together at a nighttime Fourth of July party with fireworks behind them" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2021-07-04">July 4th, 2021</time>
+              <p>We continued to talk and hangout that summer including spending the 4th of July together at a party</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/sorority_formal.jpeg" alt="Taylor in a blue dress and Luke in a patterned shirt and bow tie at sorority formal" width="1120" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2021-11-06">November 6th, 2021</time>
+              <p>Taylor asked Luke to join her at her sorority formal</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/nye_2021.jpeg" alt="Taylor and Luke smiling together indoors on New Year's Eve" width="1400" height="1050" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2021-12-31">December 31st, 2021</time>
+              <p>Our first New Year's Eve together</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/taylor_21.jpeg" alt="Taylor and Luke smiling behind a birthday cake with sparklers" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2022-05-10">May 10th, 2022</time>
+              <p>Celebrating Taylor's 21st birthday</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/minnesota_4th.jpeg" alt="Taylor and Luke sitting together on a boat on a lake" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2022-07-04">July 4th, 2022</time>
+              <p>Luke met Taylor's extended family from Minnesota at the lake</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/uk_football.jpeg" alt="Taylor and Luke standing together in the stands at a Kentucky football game" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2022-09-04">September 4th, 2022</time>
+              <p>We enjoyed hanging out in Lexington and going to UK football games together</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/bengals_game.jpeg" alt="Taylor and Luke posing outside Paycor Stadium in Bengals gear" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2022-11-06">November 6th, 2022</time>
+              <p>As well as going to Bengals games together in the fall</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/luke_graduation.jpeg" alt="Taylor standing with Luke in his graduation cap and gown" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2023-05-05">May 5th, 2023</time>
+              <p>Taylor supporting Luke at his college graduation</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/first_cruise.jpg" alt="Luke and Taylor taking a selfie on a cruise at sunset" width="787" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2023-05-21">May 21st, 2023</time>
+              <p>Our first cruise together</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/family_vacation.jpeg" alt="Taylor and Luke standing together on a beach during a family vacation" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2023-06-06">June 6th, 2023</time>
+              <p>We enjoyed going on the Williams family beach vacation each summer</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/taylor_graduation.JPG" alt="Luke standing with Taylor in her graduation cap and gown" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2023-12-16">December 16th, 2023</time>
+              <p>Luke supporting Taylor at her college graduation</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/opening_day.jpeg" alt="Taylor and Luke smiling together at a table on Reds Opening Day" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2024-03-28">March 28th, 2024</time>
+              <p>We enjoyed hanging out with friends in the Cincinnati area, especially Reds opening day</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/taylor_half.jpeg" alt="Taylor holding a race medal while standing with Luke after her half marathon" width="980" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2024-05-05">May 5th, 2024</time>
+              <p>We like to stay healthy and active, supporting each other towards our goals including Taylor's first half marathon</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/2nd_cruise.jpeg" alt="Taylor and Luke smiling together on their second cruise" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2024-05-17">May 17th, 2024</time>
+              <p>Our second cruise together with friends</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/more_vacation.jpeg" alt="Taylor and Luke smiling together at a restaurant during a family vacation" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2024-07-11">July 11th, 2024</time>
+              <p>Another Williams family vacation</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/keeneland.JPG" alt="Taylor and Luke dressed up and standing together on the grass at Keeneland" width="1400" height="1050" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2024-10-06">October 6th, 2024</time>
+              <p>We enjoyed going to Keeneland in the Spring and Fall for horse races</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/more_bengals_game.jpeg" alt="Taylor and Luke posing together on a stadium concourse overlooking the city" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2024-11-03">November 3rd, 2024</time>
+              <p>Another Bengals game together</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/winterfest.jpeg" alt="Taylor and Luke standing together under holiday lights at Winterfest" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2024-12-07">December 7th, 2024</time>
+              <p>We enjoy hanging out with our families including Winterfest at Kings Island and Festival of Lights at the Cincinnati Zoo during the holidays</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/deerfield_trip.jpeg" alt="Taylor and Luke taking a selfie together on Deerfield beach" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2025-04-27">April 27th, 2025</time>
+              <p>A short trip to Deerfield beach to get away</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/homeowner.jpeg" alt="Taylor and Luke standing with a realtor in front of an Our Story Begins Here sign" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2025-08-25">August 25th, 2025</time>
+              <p>Luke becomes a homeowner and Taylor moves in shortly after</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/wedding_party_together.jpeg" alt="Taylor holding a bouquet and standing with Luke in a tan suit at a wedding" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2025-10-11">October 11th, 2025</time>
+              <p>We got to be in a wedding party together for some of our best friends</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/beavercreek_christmas.jpeg" alt="Taylor and Luke standing with their golden retriever in front of a Christmas tree" width="1400" height="1050" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2025-12-14">December 14th, 2025</time>
+              <p>We spent most holidays in both Northern Kentucky and Beavercreek Ohio with both families</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/4_years.jpeg" alt="Taylor and Luke smiling together in a close selfie at night" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2025-12-17">December 17th, 2025</time>
+              <p>Celebrated 4 years of dating at MRBL Steakhouse</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/luke_marathon.jpeg" alt="Taylor standing with Luke after his first marathon, with his medal around his neck" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2026-05-03">May 3rd, 2026</time>
+              <p>Taylor supporting Luke for running his first marathon</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/2026_williams_vacation.jpeg" alt="Taylor and Luke standing together on a porch during the 2026 Williams family vacation" width="1400" height="1050" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2026-06-23">June 23rd, 2026</time>
+              <p>The 2026 Williams family vacation</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/2026_katy_walk.jpeg" alt="Taylor hugging Luke from behind at the Be Like Katy bar crawl" width="1050" height="1400" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2026-08-24">August 24th, 2026</time>
+              <p>We enjoyed the annual Be Like Katy bar crawl and this year's was the 10th annual</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="story-polaroid">
+          <figure>
+            <div class="story-photo">
+              <img src="photos/our_story/engagement.jpeg" alt="Luke lifting Taylor as they kiss on a riverside path after getting engaged" width="780" height="780" loading="lazy">
+            </div>
+            <figcaption>
+              <time datetime="2026-09-19">September 19th, 2026</time>
+              <p>The day we got engaged and the day all of the wedding planning started!</p>
+            </figcaption>
+          </figure>
+        </li>
+      </ol>
     </div>
   </main>
 
@@ -78,5 +367,6 @@
     <p>Luke and Taylor</p>
     <p>September 24, 2027</p>
   </footer>
+  <script src="js/story.js?v=snake2"></script>
 </body>
 </html>
