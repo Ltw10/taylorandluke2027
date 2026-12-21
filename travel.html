@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=travel-footer">
 </head>
-<body>
+<body class="travel-page">
   <a class="skip" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="index.html?home=1">Luke <em>&</em> Taylor</a>
@@ -29,7 +29,6 @@
       <a href="travel.html" aria-current="page">Travel</a>
       <a href="registry.html">Registry</a>
       <a href="faq.html">FAQ</a>
-      <a class="nav-admin" href="admin.html">Admin</a>
       <a class="nav-rsvp" href="rsvp.html">RSVP</a>
     </nav>
   </header>
@@ -41,9 +40,6 @@
       <p class="deck">The wedding is in Independence, Kentucky. The address and a map are on <a href="day.html">The Wedding Day</a>.</p>
     </header>
     <div class="page">
-      <figure class="travel-photo travel-photo-wide">
-        <img src="photos/newport-levee.jpg" alt="Newport on the Levee across the Ohio River, with the AMC theater and a green riverfront lawn">
-      </figure>
       <div class="blocks">
         <section>
           <h2>Flights</h2>
@@ -53,7 +49,7 @@
               <p><a href="https://www.cvgairport.com/">CVG Airport</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=3087+Terminal+Drive%2C+Hebron%2C+KY+41048">Open in Google Maps</a></p>
             </div>
             <figure class="travel-photo">
-              <img src="photos/cvg.jpg" alt="Concourse A at Cincinnati/Northern Kentucky International Airport, with a high glass ceiling and sunlight on the floor">
+              <img src="photos/travel/cvg.jpg" alt="The glass terminal at Cincinnati/Northern Kentucky International Airport, with cars at the curb under a blue sky">
             </figure>
           </div>
         </section>
@@ -62,10 +58,17 @@
           <p>These are the three hotels we recommend.</p>
           <ul class="hotels">
             <li>
-              <h3>Hampton Inn by Hilton Richwood Cincinnati South</h3>
-              <p>12929 Frogtown Connector Road<br>Walton, KY 41094<br><a href="tel:+18594850365">(859) 485-0365</a></p>
-              <p>Off I-71/75, about 13 miles south of CVG. Free hot breakfast, free WiFi, free parking, an indoor heated pool, and a fitness center. Check-in is 3:00 PM and check-out is 12:00 PM.</p>
-              <p><a href="https://www.hilton.com/en/hotels/cmhrihx-hampton-richwood-cincinnati-south/">Hotel website</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=12929+Frogtown+Connector+Road%2C+Walton%2C+KY+41094">Open in Google Maps</a></p>
+              <div class="travel-split">
+                <div>
+                  <h3>Hampton Inn by Hilton Richwood Cincinnati South</h3>
+                  <p>12929 Frogtown Connector Road<br>Walton, KY 41094<br><a href="tel:+18594850365">(859) 485-0365</a></p>
+                  <p>Off I-71/75, about 13 miles south of CVG. Free hot breakfast, free WiFi, free parking, an indoor heated pool, and a fitness center. Check-in is 3:00 PM and check-out is 12:00 PM.</p>
+                  <p><a href="https://www.hilton.com/en/hotels/cmhrihx-hampton-richwood-cincinnati-south/">Hotel website</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=12929+Frogtown+Connector+Road%2C+Walton%2C+KY+41094">Open in Google Maps</a></p>
+                </div>
+                <figure class="travel-photo">
+                  <img src="photos/travel/hampton-front.avif" alt="Hampton Inn by Hilton with a blue and white exterior and a large Hampton Inn sign out front">
+                </figure>
+              </div>
             </li>
             <li>
               <div class="travel-split">
@@ -76,15 +79,22 @@
                   <p><a href="https://www.marriott.com/en-us/hotels/cvgpl-aloft-newport-on-the-levee/overview/">Hotel website</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=201+East+3rd+Street%2C+Newport%2C+KY+41071">Open in Google Maps</a></p>
                 </div>
                 <figure class="travel-photo">
-                  <img src="photos/aloft-newport.jpg" alt="Aloft hotel on Third Street in Newport, a tall gray and blue building at a traffic light">
+                  <img src="photos/travel/aloft-newport.jpg" alt="Aloft hotel on Third Street in Newport, a tall gray and blue building at a traffic light">
                 </figure>
               </div>
             </li>
             <li>
-              <h3>Marriott Cincinnati Airport</h3>
-              <p>2395 Progress Drive<br>Hebron, KY 41048<br><a href="tel:+18595860166">(859) 586-0166</a></p>
-              <p>In Hebron, about 1.5 miles from CVG, with a complimentary airport shuttle. Indoor pool, fitness center, and Boone Bar + Kitchen. On-site parking is $10 a day. Check-in is 3:00 PM and check-out is 12:00 PM.</p>
-              <p><a href="https://www.marriott.com/en-us/hotels/cvgam-marriott-cincinnati-airport/overview/">Hotel website</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=2395+Progress+Drive%2C+Hebron%2C+KY+41048">Open in Google Maps</a></p>
+              <div class="travel-split">
+                <div>
+                  <h3>Marriott Cincinnati Airport</h3>
+                  <p>2395 Progress Drive<br>Hebron, KY 41048<br><a href="tel:+18595860166">(859) 586-0166</a></p>
+                  <p>In Hebron, about 1.5 miles from CVG, with a complimentary airport shuttle. Indoor pool, fitness center, and Boone Bar + Kitchen. On-site parking is $10 a day. Check-in is 3:00 PM and check-out is 12:00 PM.</p>
+                  <p><a href="https://www.marriott.com/en-us/hotels/cvgam-marriott-cincinnati-airport/overview/">Hotel website</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=2395+Progress+Drive%2C+Hebron%2C+KY+41048">Open in Google Maps</a></p>
+                </div>
+                <figure class="travel-photo">
+                  <img src="photos/travel/marriott_airport.webp" alt="Marriott Cincinnati Airport at dusk, a brick hotel with a lit entrance canopy">
+                </figure>
+              </div>
             </li>
           </ul>
         </section>
@@ -93,7 +103,7 @@
           <p>A short list of coffee, dinner, and a walk worth taking. Only the ones we actually like.</p>
         </section>
       </div>
-      <p class="photo-credit">Airport photo by Antony-22. Newport on the Levee photo by Antony-22. Aloft photo by Warren LeMay.</p>
+      <p class="photo-credit">Aloft photo by Warren LeMay.</p>
     </div>
   </main>
 

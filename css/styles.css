@@ -154,23 +154,13 @@ img {
   color: var(--gold);
 }
 
-.site-nav a[aria-current="page"]:not(.nav-rsvp):not(.nav-admin) {
+.site-nav a[aria-current="page"]:not(.nav-rsvp) {
   box-shadow: inset 0 -1px 0 currentColor;
 }
 
-.site-nav a.nav-admin,
 .site-nav a.nav-rsvp {
   border-radius: 999px;
   padding: 0.42rem 0.78rem;
-}
-
-.site-nav a.nav-admin {
-  border: 1px solid currentColor;
-}
-
-.site-nav a.nav-admin:hover {
-  border-color: var(--white);
-  color: var(--white);
 }
 
 .site-nav a.nav-rsvp {
@@ -405,6 +395,16 @@ img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.venue-photo figcaption {
+  margin: 0.55rem 0 0;
+  color: var(--stone);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 500;
+  text-align: center;
 }
 
 .schedule {
@@ -992,7 +992,6 @@ main,
     text-transform: none;
   }
 
-  .nav-admin,
   .nav-rsvp {
     margin-top: 0.75rem;
     font-family: var(--sans);
@@ -1824,6 +1823,11 @@ body.is-opening-doors .hero-frame {
 
 .story-page .site-footer {
   padding-top: 2.2rem;
+}
+
+.day-page .site-footer,
+.travel-page .site-footer {
+  padding-bottom: 12.5rem;
 }
 
 .rsvp-admin-link {
