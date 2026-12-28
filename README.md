@@ -27,13 +27,12 @@ The older `supabase/rsvp.sql` file is unused. The live schema is `wedding`.
 
 ## GitHub Pages
 
-The site is ready to publish from the root of `main`.
+Pushes to `main` deploy the site with GitHub Actions.
 
-1. Push this branch.
-2. In the repository on GitHub: Settings → Pages → Build and deployment → Deploy from a branch.
-3. Choose `main` and `/ (root)`, then save.
+1. In the repository on GitHub: Settings → Pages → Build and deployment → Source: GitHub Actions.
+2. Push to `main`, or run the **Deploy GitHub Pages** workflow from the Actions tab.
 
-The address will be https://ltw10.github.io/taylorandluke2027/
+The address is https://ltw10.github.io/taylorandluke2027/
 
 Paths in the HTML are relative, so the same files work on that address and on a custom domain later.
 
