@@ -39,6 +39,10 @@ body {
   line-height: 1.65;
 }
 
+body.faq-page {
+  overflow-anchor: none;
+}
+
 img {
   max-width: 100%;
 }
@@ -663,8 +667,14 @@ img {
 }
 
 .stack-form[hidden],
-.thank-you[hidden] {
+.thank-you[hidden],
+.rsvp-closed[hidden],
+.deck[hidden] {
   display: none;
+}
+
+.rsvp-closed p {
+  margin: 0;
 }
 
 .stack-form label span,
@@ -932,6 +942,30 @@ button:disabled {
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.rsvp-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  max-width: none;
+  margin: 0 0 1.5rem;
+}
+
+.rsvp-switch .eyebrow,
+.rsvp-switch p {
+  margin: 0;
+}
+
+.rsvp-switch p + p {
+  margin-top: 0.35rem;
+}
+
+.rsvp-switch .form-status {
+  flex-basis: 100%;
+  margin: 0;
 }
 
 .admin-bar {

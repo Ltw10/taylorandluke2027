@@ -14,6 +14,8 @@ Open http://127.0.0.1:4173/
 
 Guests enter their name, check who is coming from their invitation, then add dietary restrictions. Parties and replies live in the `wedding` schema of the connected Supabase project. The golf league schemas are separate. Guests can look up their own party and send a reply. They cannot read the full guest list.
 
+The form stays closed until a signed-in admin opens it on `admin.html`. Guests cannot look up a party or send a reply while it is closed.
+
 1. In the Supabase table editor, switch to the `wedding` schema.
 2. Insert one row in `wedding.parties` for each invitation. The label is optional.
 3. Insert every invited person in `wedding.guests`, using that party's `id` as `party_id`. `sort_order` controls the checkbox order.

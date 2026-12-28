@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=admin-parties-1">
+  <link rel="stylesheet" href="css/styles.css?v=rsvp-admin-switch-1">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -38,7 +38,7 @@
     <header class="page-intro">
       <p class="eyebrow">Admin</p>
       <h1 id="admin-heading">Responses</h1>
-      <p class="deck" id="admin-deck">This page is just for us. Guests can send a reply. Only a signed-in admin can read them.</p>
+      <p class="deck" id="admin-deck">This page is just for us. Only a signed-in admin can read replies or open the form.</p>
     </header>
     <div class="page">
       <section id="login-panel">
@@ -57,6 +57,14 @@
       </section>
 
       <section id="list-panel" hidden>
+        <section class="form-card rsvp-switch">
+          <div>
+            <p class="eyebrow">RSVP form</p>
+            <p id="rsvp-switch-copy">The form is closed. Guests cannot send a reply.</p>
+          </div>
+          <button type="button" id="rsvp-switch-button">Open the form</button>
+          <p class="form-status" id="rsvp-switch-status" role="status"></p>
+        </section>
         <div class="admin-bar">
           <p class="deck" id="signed-in-as"></p>
           <div class="admin-actions">
@@ -115,7 +123,7 @@
     <p>Luke and Taylor</p>
     <p>September 24, 2027</p>
   </footer>
-  <script src="js/config.js?v=rsvp-db-1"></script>
-  <script src="js/admin.js?v=admin-parties-1"></script>
+  <script src="js/config.js?v=rsvp-admin-switch-1"></script>
+  <script src="js/admin.js?v=rsvp-admin-switch-2"></script>
 </body>
 </html>

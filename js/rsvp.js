@@ -1,6 +1,48 @@
-(function () {
+(async function () {
   const form = document.querySelector("#rsvp-form");
   if (!form) return;
+
+  const closed = document.querySelector("#rsvp-closed");
+  const deckClosed = document.querySelector("#rsvp-deck-closed");
+  const deckOpen = document.querySelector("#rsvp-deck-open");
+
+  function showClosed() {
+    form.hidden = true;
+    if (closed) closed.hidden = false;
+    if (deckClosed) deckClosed.hidden = false;
+    if (deckOpen) deckOpen.hidden = true;
+  }
+
+  async function rsvpIsOpen() {
+    const wedding = window.WEDDING || {};
+    if (!wedding.supabaseUrl || !wedding.supabaseAnonKey) return false;
+
+    try {
+      const response = await fetch(
+        String(wedding.supabaseUrl).replace(/\/$/, "") + "/rest/v1/rpc/wedding_rsvp_open",
+        {
+          method: "POST",
+          headers: {
+            apikey: wedding.supabaseAnonKey,
+            Authorization: "Bearer " + wedding.supabaseAnonKey,
+            "Content-Type": "application/json",
+          },
+          body: "{}",
+        }
+      );
+      if (!response.ok) return false;
+      return Boolean(await response.json());
+    } catch (error) {
+      return false;
+    }
+  }
+
+  if (!(await rsvpIsOpen())) return;
+
+  form.hidden = false;
+  if (closed) closed.hidden = true;
+  if (deckClosed) deckClosed.hidden = true;
+  if (deckOpen) deckOpen.hidden = false;
 
   const status = document.querySelector("#form-status");
   const thankYou = document.querySelector("#thank-you");
@@ -270,6 +312,10 @@
       if (!response.ok) throw new Error("lookup failed");
       const result = await response.json();
 
+      if (result.status === "closed") {
+        showClosed();
+        return;
+      }
       if (result.status === "not_ready") {
         say("The guest list isn't ready yet. Please check back soon.", "error");
         return;
@@ -360,7 +406,14 @@
         }),
       });
 
-      if (!response.ok) throw new Error("save failed");
+      if (!response.ok) {
+        const body = await response.json().catch(function () { return {}; });
+        if (/closed/i.test(String(body.message || ""))) {
+          showClosed();
+          return;
+        }
+        throw new Error("save failed");
+      }
 
       form.hidden = true;
       thankYou.hidden = false;

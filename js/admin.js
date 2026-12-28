@@ -26,6 +26,11 @@
   const partySearch = document.querySelector("#party-search");
   const countParties = document.querySelector("#count-parties");
   const countGuests = document.querySelector("#count-guests");
+  const rsvpSwitchCopy = document.querySelector("#rsvp-switch-copy");
+  const rsvpSwitchButton = document.querySelector("#rsvp-switch-button");
+  const rsvpSwitchStatus = document.querySelector("#rsvp-switch-status");
+
+  let rsvpOpen = false;
 
   let currentTab = "responses";
   let parties = [];
@@ -100,7 +105,7 @@
     listPanel.hidden = true;
     loginPanel.hidden = false;
     heading.textContent = "Responses";
-    deck.textContent = "This page is just for us. Guests can send a reply. Only a signed-in admin can read them.";
+    deck.textContent = "This page is just for us. Only a signed-in admin can read replies or open the form.";
   }
 
   function cell(label, text, className) {
@@ -198,7 +203,7 @@
     heading.textContent = showingParties ? "Parties" : "Responses";
     deck.textContent = showingParties
       ? "These are the invitations currently set up. Each group RSVPs together."
-      : "This page is just for us. Guests can send a reply. Only a signed-in admin can read them.";
+      : "This page is just for us. Only a signed-in admin can read replies or open the form.";
   }
 
   async function loadRows(token) {
@@ -228,6 +233,63 @@
     if (!response.ok) throw new Error("We couldn't load the parties.");
     const data = await response.json();
     return Array.isArray(data) ? data : [];
+  }
+
+  function renderRsvpSwitch() {
+    rsvpSwitchCopy.textContent = rsvpOpen
+      ? "The form is open. Guests can send a reply."
+      : "The form is closed. Guests cannot send a reply.";
+    rsvpSwitchButton.textContent = rsvpOpen ? "Close the form" : "Open the form";
+  }
+
+  function saySwitch(message, kind) {
+    rsvpSwitchStatus.textContent = message;
+    rsvpSwitchStatus.className = "form-status" + (kind ? " is-" + kind : "");
+  }
+
+  async function loadRsvpOpen(token) {
+    const response = await fetch(base + "/rest/v1/rpc/wedding_rsvp_open", {
+      method: "POST",
+      headers: authHeaders(token),
+      body: "{}",
+    });
+    if (response.status === 401) {
+      clearSession();
+      throw new Error("Session expired. Sign in again.");
+    }
+    if (!response.ok) throw new Error("We couldn't read whether the form is open.");
+    rsvpOpen = Boolean(await response.json());
+    renderRsvpSwitch();
+  }
+
+  async function setRsvpOpen(nextOpen) {
+    const token = await ensureToken();
+    if (!token) {
+      showLogin();
+      return;
+    }
+
+    rsvpSwitchButton.disabled = true;
+    saySwitch("");
+
+    try {
+      const response = await fetch(base + "/rest/v1/rpc/set_wedding_rsvp_open", {
+        method: "POST",
+        headers: authHeaders(token),
+        body: JSON.stringify({ is_open: nextOpen }),
+      });
+      if (response.status === 401) {
+        clearSession();
+        throw new Error("Session expired. Sign in again.");
+      }
+      if (!response.ok) throw new Error("We couldn't change the form.");
+      rsvpOpen = Boolean(await response.json());
+      renderRsvpSwitch();
+    } catch (error) {
+      saySwitch(error.message || "We couldn't change the form.", "error");
+    } finally {
+      rsvpSwitchButton.disabled = false;
+    }
   }
 
   async function checkAdmin(token) {
@@ -265,6 +327,7 @@
     render(rows);
     parties = await loadParties(token);
     renderParties();
+    await loadRsvpOpen(token);
   }
 
   loginForm.addEventListener("submit", async function (event) {
@@ -327,6 +390,10 @@
     parties = [];
     partySearch.value = "";
     showLogin();
+  });
+
+  rsvpSwitchButton.addEventListener("click", function () {
+    setRsvpOpen(!rsvpOpen);
   });
 
   document.querySelector("#refresh").addEventListener("click", function () {

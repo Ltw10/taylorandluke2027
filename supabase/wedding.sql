@@ -13,6 +13,8 @@
 -- Anyone in a party can look up that invitation by typing their name.
 -- As they type, the RSVP page suggests matching names from wedding.guests.
 -- Guests cannot download the full list. Replies land in wedding.rsvps.
+-- Signed-in admins open or close the public form from admin.html.
+-- That switch is wedding.settings.rsvp_open.
 -- Signed-in admins can view the grouped invitations on the admin Parties tab.
 -- That list comes from public.list_wedding_parties(), which checks wedding.admins.
 --
