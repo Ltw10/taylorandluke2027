@@ -532,6 +532,7 @@ img {
 .party {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: repeat(10, auto);
   gap: 0 1.25rem;
   width: min(38rem, calc(100% - 2.4rem));
   margin: 0 auto;
@@ -539,7 +540,14 @@ img {
   text-align: center;
 }
 
+.party section {
+  display: contents;
+}
+
 .party ul {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: 1 / -1;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -549,6 +557,7 @@ img {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
   gap: 0.28rem;
   padding: 1.05rem 0.35rem 1.2rem;
 }
@@ -1288,14 +1297,19 @@ main,
 
 @media (max-width: 720px) {
   .party {
-    gap: 0 0.6rem;
+    gap: 0 0.7rem;
     width: min(38rem, calc(100% - 1.4rem));
-    padding: 1.6rem 1.6rem 8.5rem;
+    padding: 1.6rem 0.35rem 8.5rem;
   }
 
   .party strong {
-    max-width: 8.4rem;
-    font-size: 0.98rem;
+    max-width: none;
+    font-size: 0.86rem;
+    letter-spacing: 0.04em;
+  }
+
+  .party li {
+    padding: 0.95rem 0.1rem 1.05rem;
   }
 
   body::before,
